@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Valentine Surprise ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ff9a9e, #fecfef);
+  overflow: hidden;
+}
+
+section {
+  display: none;
+  height: 100vh;
+  padding-top: 100px;
+}
+
+h1 {
+  font-size: 45px;
+  color: red;
+}
+
+p {
+  font-size: 22px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  background: red;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: darkred;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 25px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <h1>Happy Valentine's Day ❤️</h1>
+  <p>You are the best thing that ever happened to me 💕</p>
+  <button onclick="nextPage(2)">Next Surprise ➡️</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <h1>Do You Love Me Harshu? 😘</h1>
+  <button onclick="alert('Yay! I love you more 😍'); nextPage(3)">Yes 💖</button>
+  <button id="noBtn" onmouseover="moveButton()">No 😜</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <h1>Unlock My Heart Harshu Baby🔐</h1>
+  <p>Enter the special Date Harshu..?:</p>
+  <input type="password" id="password">
+  <br><br>
+  <button onclick="checkPassword()">Unlock 💌</button>
+  <p id="message"></p>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+  <h1>Forever Yours ❤️</h1>
+  <p>I promise to love you today, tomorrow, and always Harshu 💘</p>
+  <h2>Happy Valentine's Day My Love 💞</h2>
+</section>
+
+<script>
+function nextPage(pageNumber) {
+  var sections = document.querySelectorAll("section");
+  sections.forEach(section => section.style.display = "none");
+  document.getElementById("page" + pageNumber).style.display = "block";
+}
+
+function moveButton() {
+  var btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * window.innerWidth + "px";
+  btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+function checkPassword() {
+  var pass = document.getElementById("password").value;
+  if(pass === "3 August") {
+    document.getElementById("message").innerHTML = 
+      "You unlocked my heart ❤️";
+    setTimeout(function(){ nextPage(4); }, 1500);
+  } else {
+    document.getElementById("message").innerHTML = 
+      "Oops! Try again 😘";
+  }
+}
+
+/* Show first page */
+nextPage(1);
+
+/* Floating hearts animation */
+setInterval(function() {
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
